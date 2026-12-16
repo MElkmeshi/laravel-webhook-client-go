@@ -395,6 +395,7 @@ func TestCancelledRequestCannotStoreOrDispatch(t *testing.T) {
 	ctx, cancel := context.WithCancel(client.Context())
 	cancel()
 	r := web.NewRequest(httptest.NewRequest("POST", "/", strings.NewReader(`{"a":1}`)).WithContext(ctx))
+	<-r.Done()
 	if _, err := p.Process(r); !errors.Is(err, context.Canceled) {
 		t.Fatalf("canceled request error = %v", err)
 	}
